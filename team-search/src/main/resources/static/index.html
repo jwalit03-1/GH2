@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="teamSearchApp">
+<head>
+    <meta charset="UTF-8">
+    <title>Team Search</title>
+
+    <!-- AngularJS 1.x from CDN -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+
+    <script src="app.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .search-container {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 5px;
+            max-width: 500px;
+        }
+        .search-container label {
+            display: block;
+            margin-top: 10px;
+        }
+        .search-container input {
+            width: 100%;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+        .results {
+            margin-top: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #eee;
+        }
+    </style>
+</head>
+<body ng-controller="TeamSearchController as vm">
+
+<h1>Team Search</h1>
+
+<div class="search-container">
+    <p>
+        Search by any combination of:
+        <strong>Service</strong>,
+        <strong>Product</strong>,
+        <strong>Payment Engine</strong>,
+        <strong>Channel</strong>.
+    </p>
+
+    <label>
+        Service:
+        <input type="text" ng-model="vm.search.service" placeholder="e.g. ServiceA">
+    </label>
+
+    <label>
+        Product:
+        <input type="text" ng-model="vm.search.product" placeholder="e.g. ProductX">
+    </label>
+
+    <label>
+        Payment Engine:
+        <input type="text" ng-model="vm.search.paymentEngine" placeholder="e.g. Engine1">
+    </label>
+
+    <label>
+        Channel:
+        <input type="text" ng-model="vm.search.channel" placeholder="e.g. WEB">
+    </label>
+
+    <button ng-click="vm.doSearch()">Search</button>
+    <button ng-click="vm.clear()">Clear</button>
+</div>
+
+<div class="results" ng-if="vm.results.length > 0">
+    <h2>Matching Teams</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Team Name</th>
+            <th>Service</th>
+            <th>Product</th>
+            <th>Payment Engine</th>
+            <th>Channel</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr ng-repeat="t in vm.results">
+            <td>{{ t.teamName }}</td>
+            <td>{{ t.service }}</td>
+            <td>{{ t.product }}</td>
+            <td>{{ t.paymentEngine }}</td>
+            <td>{{ t.channel }}</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="results" ng-if="vm.searched && vm.results.length === 0">
+    <h2>No matching teams found.</h2>
+</div>
+
+</body>
+</html>
